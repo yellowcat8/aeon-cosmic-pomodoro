@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AEON // Cosmic Pomodoro & Tasks</title>
+  <meta name="description" content="AEON is a premium, glassmorphic space-themed Pomodoro timer and task organizer built to boost productivity and focus with soft atmospheric soundscapes.">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <div class="logo-section">
+        <div class="logo-icon">
+          <i data-lucide="orbit"></i>
+        </div>
+        <h1 id="app-title">AEON</h1>
+      </div>
+      <div class="controls-header">
+        <div class="theme-selector" id="theme-selector" role="group" aria-label="Theme Selector">
+          <button class="theme-btn active" data-theme-name="space" title="Space Dark" aria-label="Space Dark Theme">
+            <span></span>
+          </button>
+          <button class="theme-btn" data-theme-name="nebula" title="Nebula Pink" aria-label="Nebula Pink Theme">
+            <span></span>
+          </button>
+          <button class="theme-btn" data-theme-name="aurora" title="Aurora Cyan" aria-label="Aurora Cyan Theme">
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <main class="grid-layout">
+      
+      <!-- Timer Panel (Left) -->
+      <section class="card timer-section" aria-labelledby="timer-heading">
+        <h2 id="timer-heading" class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0;">Pomodoro Timer</h2>
+        
+        <!-- Timer Modes Selector -->
+        <div class="timer-modes" id="timer-modes" role="tablist" aria-label="Timer Modes">
+          <button class="mode-btn active" data-mode="pomodoro" role="tab" aria-selected="true" id="tab-pomo">Pomodoro</button>
+          <button class="mode-btn" data-mode="short" role="tab" aria-selected="false" id="tab-short">Short Break</button>
+          <button class="mode-btn" data-mode="long" role="tab" aria-selected="false" id="tab-long">Long Break</button>
+        </div>
+
+        <!-- Radial Progress Timer -->
+        <div class="timer-visual">
+          <svg class="timer-svg" viewBox="0 0 280 280">
+            <defs>
+              <linearGradient id="timer-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--accent-primary)" />
+                <stop offset="100%" stop-color="var(--accent-secondary)" />
+              </linearGradient>
+            </defs>
+            <circle class="timer-circle-bg" cx="140" cy="140" r="130"></circle>
+            <circle class="timer-circle-progress" id="timer-progress-ring" cx="140" cy="140" r="130"></circle>
+          </svg>
+          <div class="timer-text-container">
+            <span class="timer-time" id="timer-display">25:00</span>
+            <span class="timer-status-text" id="timer-status">focusing</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="timer-actions">
+          <button class="btn btn-secondary" id="noise-toggle-btn" title="Toggle Focus Noise" aria-label="Toggle Focus Noise">
+            <i data-lucide="volume-x"></i>
+          </button>
+          
+          <button class="btn btn-primary" id="timer-play-btn" aria-label="Start Timer">
+            <i data-lucide="play" id="play-icon"></i>
+            <span id="play-text">START FOCUS</span>
+          </button>
+
+          <button class="btn btn-secondary" id="timer-reset-btn" title="Reset Timer" aria-label="Reset Timer">
+            <i data-lucide="rotate-ccw"></i>
+          </button>
+        </div>
+
+        <!-- Ambient Noise Controller -->
+        <button class="ambient-noise-control" id="space-noise-btn" aria-label="Toggle cosmic white noise">
+          <div class="sound-wave">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <span>COSMIC FOCUS HUM</span>
+        </button>
+      </section>
+
+      <!-- Tasks Panel (Right) -->
+      <section class="card tasks-panel" aria-labelledby="tasks-heading">
+        <div class="panel-header">
+          <h2 id="tasks-heading" class="panel-title">FOCUS ORBIT</h2>
+          <span class="task-count" id="task-completed-ratio" style="font-size: 0.8rem; color: var(--text-secondary);">0/0 completed</span>
+        </div>
+
+        <!-- Task Creator Form -->
+        <form class="task-form" id="task-form" aria-label="Add New Task">
+          <div class="task-form-row">
+            <input type="text" class="task-input" id="task-title-input" placeholder="What will you focus on?" required aria-label="Task Title">
+            <button type="submit" class="btn-add-task" id="add-task-btn" aria-label="Add Task">
+              <i data-lucide="plus"></i>
+              <span>Add</span>
+            </button>
+          </div>
+          <div class="task-form-row">
+            <div class="select-wrapper">
+              <select class="task-select" id="task-pomo-input" title="Estimated Pomodoros" aria-label="Estimated Pomodoros">
+                <option value="1">1 Pomo (25m)</option>
+                <option value="2">2 Pomos (50m)</option>
+                <option value="3">3 Pomos (1h 15m)</option>
+                <option value="4">4 Pomos (1h 40m)</option>
+                <option value="5">5 Pomos (2h 05m)</option>
+              </select>
+              <i data-lucide="clock"></i>
+            </div>
+            <div class="select-wrapper">
+              <select class="task-select" id="task-priority-input" title="Priority" aria-label="Priority">
+                <option value="low">Low Priority</option>
+                <option value="medium" selected>Med Priority</option>
+                <option value="high">High Priority</option>
+              </select>
+              <i data-lucide="sliders"></i>
+            </div>
+          </div>
+        </form>
+
+        <!-- Tasks List Container -->
+        <ul class="task-list" id="task-list" role="list">
+          <!-- Dynamically populated tasks -->
+        </ul>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="task-empty-state">
+          <i data-lucide="sparkles"></i>
+          <p>Your orbit is clear. Add a task to begin focusing.</p>
+        </div>
+      </section>
+
+      <!-- Statistics Dashboard (Bottom Grid) -->
+      <section class="stats-dashboard" aria-label="Statistics Dashboard">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i data-lucide="hourglass"></i>
+          </div>
+          <span class="stat-value" id="stats-total-time">0m</span>
+          <span class="stat-label">Total Focused Time</span>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i data-lucide="check-circle2"></i>
+          </div>
+          <span class="stat-value" id="stats-completed-tasks">0</span>
+          <span class="stat-label">Tasks Completed</span>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i data-lucide="zap"></i>
+          </div>
+          <span class="stat-value" id="stats-sessions">0</span>
+          <span class="stat-label">Focus Sessions</span>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i data-lucide="flame"></i>
+          </div>
+          <span class="stat-value" id="stats-streak">0d</span>
+          <span class="stat-label">Daily Streak</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <span>AEON Space Focus App &copy; 2026</span>
+      <span>Powered by <a href="https://github.com/yellowcat8" target="_blank" rel="noopener">yellowcat8</a></span>
+    </footer>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div id="toast-container"></div>
+
+  <!-- Script Implementation -->
+  <script src="app.js"></script>
+</body>
+</html>
